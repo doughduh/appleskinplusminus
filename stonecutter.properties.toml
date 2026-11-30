@@ -1,0 +1,13 @@
+mod.id = "appleskin"
+mod.name = "AppleSkin+-"
+mod.group = "squeek.appleskin"
+mod.version = "1"
+
+deps.fabric_loader = "0.20.1"
+loomx.loom_version = "1.19-SNAPSHOT"
+
+["26.3"]
+mod.mc_compat = "~26.3"
+mod.mc_releases = ["26.3"]
+
+deps.fabric_api = "0.169.0+26.3"

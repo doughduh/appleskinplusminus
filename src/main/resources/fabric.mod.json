@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "${id}",
+  "version": "${version}",
+
+  "name": "${name}",
+  "description": "Always-on saturation and exhaustion HUD visualization",
+  "authors": [
+    "Apple"
+  ],
+  "contact": {
+    "sources": "https://github.com/plinthlol/appleskinplusminus",
+    "issues": "https://github.com/plinthlol/appleskinplusminus/issues"
+  },
+
+  "license": "Dough",
+  "icon": "assets/appleskin/appleskin.png",
+
+  "environment": "*",
+  "entrypoints": {
+    "client": [
+      "squeek.appleskin.AppleSkin"
+    ],
+    "main": [
+      "squeek.appleskin.AppleSkinCommon"
+    ]
+  },
+  "accessWidener": "appleskin.ct",
+  "mixins": [
+    "appleskin.mixins.json"
+  ],
+
+  "depends": {
+    "fabricloader": ">=${loader}",
+    "minecraft": "${minecraft}",
+    "fabric-api": "*"
+  }
+}
