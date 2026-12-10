@@ -4,11 +4,15 @@ import java.util.Random;
 import java.util.Vector;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+//? if >=26.4 {
+/*import net.minecraft.client.gui.GuiPipeline;
+*///?} else {
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.renderer.RenderPipelines;
+//?}
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodData;
 import squeek.appleskin.api.event.HUDOverlayEvent;
-import squeek.appleskin.api.handler.EventHandler;
 import squeek.appleskin.helpers.ColorHelper;
 import squeek.appleskin.helpers.ExhaustionHelper;
 import squeek.appleskin.helpers.FoodHelper;
@@ -16,6 +20,11 @@ import squeek.appleskin.helpers.TextureHelper;
 import squeek.appleskin.util.IntPoint;
 
 public class HUDOverlayHandler {
+    //? if >=26.4 {
+    /*private static final GuiPipeline TEXTURED = GuiPipeline.TEXTURED;
+    *///?} else {
+    private static final RenderPipeline TEXTURED = RenderPipelines.GUI_TEXTURED;
+    //?}
     public static HUDOverlayHandler INSTANCE;
     public final OffsetsCache barOffsets = new OffsetsCache();
 
@@ -69,7 +78,7 @@ public class HUDOverlayHandler {
                         u = 1 * iconSize;
                     }
 
-                    context.blit(RenderPipelines.GUI_TEXTURED, TextureHelper.MOD_ICONS, x, y, u, 0.0F, iconSize, iconSize, 256, 256, alphaColor);
+                    context.blit(TEXTURED, TextureHelper.MOD_ICONS, x, y, u, 0.0F, iconSize, iconSize, 256, 256, alphaColor);
                 }
             }
         }
@@ -81,7 +90,7 @@ public class HUDOverlayHandler {
         int width = (int)(ratio * 81.0F);
         int height = 9;
         int color = ColorHelper.argbFromRGBA(1.0F, 1.0F, 1.0F, 0.75F);
-        context.blit(RenderPipelines.GUI_TEXTURED, TextureHelper.MOD_ICONS, right - width, top, 81 - width, 18.0F, width, height, 256, 256, color);
+        context.blit(TEXTURED, TextureHelper.MOD_ICONS, right - width, top, 81 - width, 18.0F, width, height, 256, 256, color);
     }
 
     private void drawSaturationOverlay(HUDOverlayEvent.Saturation event, Minecraft mc, int guiTicks) {

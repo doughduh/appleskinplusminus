@@ -15,6 +15,9 @@ val requiredJava: JavaVersion = when {
     else -> JavaVersion.VERSION_1_8
 }
 
+// DebugScreenEntries.register is private before 26.4 (needs the class tweaker) and gone after
+val tweakRegister = sc.current.parsed < "26.4"
+
 // This can be used for publishing on Modrinth and Curseforge
 val compatibleVersions: List<String> = sc.properties.rawOrNull("mod", "mc_releases")
     ?.asList().orEmpty().map { it.toString() }
@@ -52,10 +55,12 @@ dependencies {
 
 loom {
     fabricModJsonPath = rootProject.file("src/main/resources/fabric.mod.json") // Useful for interface injection
-    accessWidenerPath = sc.process(
-        rootProject.file("src/main/resources/appleskin.ct"),
-        "build/processed.ct"
-    )
+    accessWidenerPath = layout.buildDirectory.file("appleskin.ct").get().asFile.also { out ->
+        out.parentFile.mkdirs()
+        out.writeText(rootProject.file("src/appleskin.ct").readLines()
+            .filter { tweakRegister || !it.startsWith("accessible") }
+            .joinToString("\n", postfix = "\n"))
+    }
 
     decompilerOptions.named("vineflower") {
         options.put("mark-corresponding-synthetics", "1") // Adds names to lambdas - useful for mixins
@@ -99,6 +104,7 @@ tasks {
 
         val mixinJava = "JAVA_${requiredJava.majorVersion}"
         filesMatching("*.mixins.json") { expand("java" to mixinJava) }
+        from(layout.buildDirectory.file("appleskin.ct"))
     }
 
     // Includes the license file in the built mod

@@ -8,11 +8,7 @@ public class AppleSkinCommon implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        AppleSkin.LOGGER
-            .info(
-                "[AppleSkin+-] {}",
-                "AppleSkin+- replaces the original AppleSkin mod. If the game crashes with 'Duplicate mod ID: appleskin', delete AppleSkin jar from your mods folder."
-            );
+        AppleSkin.LOGGER.info("[AppleSkin+-] {}", INSTALL_NOTE);
         SyncHandler.init();
     }
 }

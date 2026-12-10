@@ -2,6 +2,9 @@ package squeek.appleskin.client;
 
 import java.text.DecimalFormat;
 import net.minecraft.client.Minecraft;
+//? if >=26.4 {
+/*import net.minecraft.client.gui.components.debug.DebugGroup;
+*///?}
 import net.minecraft.client.gui.components.debug.DebugScreenDisplayer;
 import net.minecraft.client.gui.components.debug.DebugScreenEntry;
 import net.minecraft.resources.Identifier;
@@ -14,7 +17,11 @@ import squeek.appleskin.helpers.FoodHelper;
 
 public class DebugInfoHudEntry implements DebugScreenEntry {
     public static final Identifier ENTRY_ID = Identifier.fromNamespaceAndPath("appleskin", "food_stats");
-    public static final Identifier SECTION_ID = Identifier.fromNamespaceAndPath("appleskin", "debug_info");
+    //? if >=26.4 {
+    /*private static final DebugGroup SECTION = DebugGroup.Builder.titled("AppleSkin").build();
+    *///?} else {
+    private static final Identifier SECTION = Identifier.fromNamespaceAndPath("appleskin", "debug_info");
+    //?}
     private static final DecimalFormat saturationDF = new DecimalFormat("#.##");
     private static final DecimalFormat exhaustionValDF = new DecimalFormat("0.00");
     private static final DecimalFormat exhaustionMaxDF = new DecimalFormat("#.##");
@@ -34,7 +41,7 @@ public class DebugInfoHudEntry implements DebugScreenEntry {
             float curExhaustion = ExhaustionHelper.getExhaustion(mc.player);
             float maxExhaustion = FoodHelper.MAX_EXHAUSTION;
             lines.addToGroup(
-                SECTION_ID,
+                SECTION,
                 "hunger: "
                     + stats.getFoodLevel()
                     + ", sat: "
